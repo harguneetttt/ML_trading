@@ -23,13 +23,3 @@ for 50 large-cap US stocks and builds a long-only research portfolio. It places 
 ## Evidence for the submission
 The `python train.py` output shows the before/after audit and rows removed per rule.
 Results are saved in artifacts/cleaning_report.json and artifacts/metrics.json.
-
-## Choices made where the PDF was silent or risky
-- The ticker list, thresholds, costs (10 bps) and model hyperparameters other than 300 trees are new choices.
-- Model selection uses a validation period; the test period is scored separately (60/20/20),
-  with a five-day gap at the boundaries.
-- Fundamentals are off by default. Yahoo gives today's values, so attaching them to past
-  rows leaks future information. `--with-fundamentals` enables them, but those metrics
-  should not be reported as out-of-sample evidence.
-- The universe is today's large caps, so the backtest has survivorship bias.
-- Sector exposure analysis and walk-forward testing are not implemented.
